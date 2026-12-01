@@ -3,8 +3,10 @@ import { cookies, headers } from "next/headers";
 import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { I18nProvider } from "@/components/providers/I18nProvider";
+import { SiteConfigProvider } from "@/components/providers/SiteConfigProvider";
 import { AuthProvider } from "@/components/providers/AuthProvider";
 import { AppShell } from "@/components/layout/AppShell";
+import { getPublicSiteConfig } from "@/lib/platform-config";
 import {
   LOCALE_COOKIE_NAME,
   LOCALE_META,
@@ -26,15 +28,23 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  title: "U-Market 优市 — C2C USDT Escrow Marketplace",
-  description:
-    "Peer-to-peer marketplace for physical and digital goods paid in USDT across TRC-20, BSC, Polygon, and ERC-20 with platform escrow.",
-  manifest: "/manifest.json",
-  icons: {
-    icon: "/icon.svg",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const site = await getPublicSiteConfig();
+  const titlePrefix = site.siteSubZh
+    ? `${site.siteNameZh} · ${site.siteSubZh}`
+    : site.siteNameZh;
+  const iconHref = site.siteLogoUrl || "/logo-freefish.png";
+
+  return {
+    title: `${titlePrefix} — ${site.siteTaglineZh}`,
+    description: `${site.siteTaglineZh} | ${site.siteTaglineEn}`,
+    manifest: "/manifest.json",
+    icons: {
+      icon: iconHref,
+      apple: iconHref,
+    },
+  };
+}
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -49,7 +59,10 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const cookieStore = await cookies();
+  const [cookieStore, siteConfig] = await Promise.all([
+    cookies(),
+    getPublicSiteConfig(),
+  ]);
   const cookieLocale = cookieStore.get(LOCALE_COOKIE_NAME)?.value;
 
   let initialLocale: Locale;
@@ -68,9 +81,11 @@ export default async function RootLayout({
     >
       <body>
         <I18nProvider initialLocale={initialLocale}>
-          <AuthProvider>
-            <AppShell>{children}</AppShell>
-          </AuthProvider>
+          <SiteConfigProvider initialSite={siteConfig}>
+            <AuthProvider>
+              <AppShell>{children}</AppShell>
+            </AuthProvider>
+          </SiteConfigProvider>
         </I18nProvider>
       </body>
     </html>

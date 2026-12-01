@@ -261,6 +261,16 @@ model PlatformConfig {
   polygonAddress       String   @default("0x71C7656EC7ab88b098defB751B7401B5f6d8976F")
   ethAddress           String   @default("0x71C7656EC7ab88b098defB751B7401B5f6d8976F")
   allowMockPayment     Boolean  @default(true)
+  siteNameZh           String   @default("游鱼市场")
+  siteNameEn           String   @default("FreeFish")
+  siteSubZh            String   @default("FreeFish")
+  siteSubEn            String   @default("Market")
+  siteTaglineZh        String   @default("个人实物与数字商品 USDT 担保交易市场")
+  siteTaglineEn        String   @default("Peer-to-Peer Physical & Digital USDT Escrow Marketplace")
+  siteLogoUrl          String   @default("/logo-freefish.png")
+  siteFooterText       String   @default("freefish.shop")
+  siteNoticeZh         String   @default("")
+  siteNoticeEn         String   @default("")
   updatedAt            DateTime @updatedAt
 }
 

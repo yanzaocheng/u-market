@@ -11,6 +11,7 @@ import {
   ArrowUpRight,
   Scale,
   BookOpen,
+  Globe,
   Settings,
   RefreshCw,
   Wallet,
@@ -23,6 +24,7 @@ import { AdminProductsPanel } from "@/components/admin/AdminProductsPanel";
 import { AdminCategoriesPanel } from "@/components/admin/AdminCategoriesPanel";
 import { AdminOrdersPanel } from "@/components/admin/AdminOrdersPanel";
 import { AdminLedgersPanel } from "@/components/admin/AdminLedgersPanel";
+import { AdminSitePanel } from "@/components/admin/AdminSitePanel";
 import { AdminSettingsPanel } from "@/components/admin/AdminSettingsPanel";
 
 interface AdminOverview {
@@ -85,6 +87,7 @@ type AdminSection =
   | "withdrawals"
   | "disputes"
   | "ledgers"
+  | "site"
   | "settings";
 
 export default function AdminDashboardPage() {
@@ -209,6 +212,7 @@ export default function AdminDashboardPage() {
       badge: data?.stats.openDisputesCount,
     },
     { key: "ledgers", label: t.navLedgers, icon: BookOpen },
+    { key: "site", label: t.navSite, icon: Globe },
     { key: "settings", label: t.navSettings, icon: Settings },
   ];
 
@@ -462,6 +466,7 @@ export default function AdminDashboardPage() {
           )}
           {section === "orders" && <AdminOrdersPanel onMutate={loadOverview} />}
           {section === "ledgers" && <AdminLedgersPanel />}
+          {section === "site" && <AdminSitePanel />}
           {section === "settings" && <AdminSettingsPanel onMutate={loadOverview} />}
 
           {/* Withdrawals Approval Panel */}

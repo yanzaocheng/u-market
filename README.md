@@ -1,6 +1,6 @@
-# U-Market 优市 — Open-Source C2C USDT Escrow Marketplace
+# 游鱼市场 · FreeFish — Open-Source C2C USDT Escrow Marketplace
 
-> Peer-to-peer marketplace for **physical & digital goods** settled in **multi-chain USDT** (`TRC-20`, `BSC`, `Polygon`, `ERC-20`), featuring platform escrow accounting, instant digital key auto-dispensing, 1-on-1 buyer-seller chat, a 9-module master admin console, and full **English / 简体中文** bilingual UI.
+> Peer-to-peer marketplace for **physical & digital goods** settled in **multi-chain USDT** (`TRC-20`, `BSC`, `Polygon`, `ERC-20`), featuring platform escrow accounting, instant digital key auto-dispensing, 1-on-1 buyer-seller chat, a 10-module master admin console (with live Logo upload & site branding), and full **English / 简体中文** bilingual UI.
 
 **Live Demo:** [https://freefish.shop](https://freefish.shop)
 

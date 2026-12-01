@@ -17,14 +17,22 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/components/providers/AuthProvider";
 import { useI18n } from "@/components/providers/I18nProvider";
+import { useSiteConfig } from "@/components/providers/SiteConfigProvider";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const { user, cartCount, unreadChatCount, logout } = useAuth();
   const { locale, toggleLocale, dict } = useI18n();
+  const { site } = useSiteConfig();
   const [searchInput, setSearchInput] = useState("");
   const isAdmin = user?.role === "ADMIN";
+
+  const brandName = locale === "en" ? site.siteNameEn : site.siteNameZh;
+  const brandSub = locale === "en" ? site.siteSubEn : site.siteSubZh;
+  const brandTagline = locale === "en" ? site.siteTaglineEn : site.siteTaglineZh;
+  const siteNotice = locale === "en" ? site.siteNoticeEn : site.siteNoticeZh;
+  const logoSrc = site.siteLogoUrl || "/logo-freefish.png";
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -37,21 +45,32 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-[100dvh] flex flex-col bg-[#faf9f7] text-zinc-900">
+      {/* Optional Global Site Announcement Banner */}
+      {siteNotice && (
+        <div className="bg-orange-600 text-white text-xs py-1.5 px-4 text-center font-medium tracking-wide">
+          {siteNotice}
+        </div>
+      )}
+
       {/* Desktop Header (PC >= 1024px) */}
       <header className="hidden lg:block sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-zinc-200">
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center gap-5">
           {/* Editorial Flat Brand Mark */}
           <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
-            <span className="w-8 h-8 rounded-lg bg-orange-600 text-white font-mono-num text-sm font-bold flex items-center justify-center tracking-tighter group-hover:bg-orange-700 transition-colors">
-              U
-            </span>
+            <img
+              src={logoSrc}
+              alt={brandName}
+              className="w-8 h-8 rounded-lg object-cover shrink-0 border border-orange-600/15 bg-orange-600"
+            />
             <div className="flex items-baseline gap-2">
               <span className="font-bold text-[15px] tracking-tight text-zinc-950">
-                {dict.brand.name}
+                {brandName}
               </span>
-              <span className="text-xs text-zinc-400 font-medium border-l border-zinc-200 pl-2">
-                {dict.brand.sub}
-              </span>
+              {brandSub && (
+                <span className="text-xs text-zinc-400 font-medium border-l border-zinc-200 pl-2">
+                  {brandSub}
+                </span>
+              )}
             </div>
           </Link>
 
@@ -229,11 +248,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <header className="lg:hidden sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-zinc-200">
         <div className="px-3 h-14 flex items-center gap-2">
           <Link href="/" className="flex items-center gap-1.5 shrink-0">
-            <span className="w-7 h-7 rounded-md bg-orange-600 text-white font-mono-num text-xs font-bold flex items-center justify-center">
-              U
-            </span>
-            <span className="font-bold text-sm tracking-tight text-zinc-950">
-              {dict.brand.mobileName}
+            <img
+              src={logoSrc}
+              alt={brandName}
+              className="w-7 h-7 rounded-md object-cover shrink-0 border border-orange-600/15 bg-orange-600"
+            />
+            <span className="font-bold text-sm tracking-tight text-zinc-950 max-w-24 truncate">
+              {brandName}
             </span>
           </Link>
 
@@ -322,14 +343,20 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <footer className="hidden lg:block border-t border-zinc-200 bg-white mt-auto">
           <div className="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between text-xs text-zinc-500">
             <div className="flex items-center gap-2.5">
+              <img
+                src={logoSrc}
+                alt={brandName}
+                className="w-5 h-5 rounded object-cover shrink-0 bg-orange-600"
+              />
               <span className="font-semibold text-zinc-900">
-                {dict.brand.name} {locale === "zh" ? dict.brand.sub : ""}
+                {brandName}
+                {brandSub ? ` · ${brandSub}` : ""}
               </span>
-              <span>{dict.brand.tagline}</span>
+              <span>{brandTagline}</span>
             </div>
             <div className="flex items-center gap-5 font-mono-num text-[11px] text-zinc-400">
               <span>TRC-20 · BSC · POLYGON · ERC-20</span>
-              <span>{dict.brand.escrowTag}</span>
+              <span>{site.siteFooterText || dict.brand.escrowTag}</span>
             </div>
           </div>
         </footer>

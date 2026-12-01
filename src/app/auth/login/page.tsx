@@ -5,13 +5,15 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useAuth } from "@/components/providers/AuthProvider";
 import { useI18n } from "@/components/providers/I18nProvider";
+import { useSiteConfig } from "@/components/providers/SiteConfigProvider";
 
 function LoginFormInner() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const nextUrl = searchParams.get("next") || "/";
   const { demoMode, refreshAuth, toast } = useAuth();
-  const { dict } = useI18n();
+  const { dict, locale } = useI18n();
+  const { site } = useSiteConfig();
 
   const [account, setAccount] = useState("");
   const [password, setPassword] = useState("");
@@ -50,9 +52,11 @@ function LoginFormInner() {
     <div className="max-w-md mx-auto px-4 py-10 sm:py-16">
       <div className="bg-white rounded-xl border border-zinc-200 p-6 sm:p-8">
         <div className="mb-6">
-          <span className="w-9 h-9 rounded-lg bg-orange-600 text-white font-mono-num text-sm font-bold inline-flex items-center justify-center mb-4">
-            U
-          </span>
+          <img
+            src={site.siteLogoUrl || "/logo-freefish.png"}
+            alt={locale === "en" ? site.siteNameEn : site.siteNameZh}
+            className="w-10 h-10 rounded-lg object-cover mb-4 border border-orange-600/15 bg-orange-600"
+          />
           <h1 className="text-xl font-bold tracking-tight text-zinc-950">
             {dict.auth.loginTitle}
           </h1>

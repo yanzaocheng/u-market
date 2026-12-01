@@ -1,13 +1,18 @@
 {
-  "name": "U-Market 优市 USDT 个人交易商城",
-  "short_name": "优市 U-Market",
-  "description": "个人自由买卖实物与数字商品的 USDT 多链担保交易商城",
+  "name": "游鱼市场 · FreeFish — C2C USDT Escrow Marketplace",
+  "short_name": "游鱼市场",
+  "description": "个人实物与数字商品 USDT 担保交易市场 (freefish.shop)",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#faf9f7",
   "theme_color": "#ea580c",
-  "orientation": "portrait-primary",
   "icons": [
+    {
+      "src": "/logo-freefish.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
     {
       "src": "/icon.svg",
       "sizes": "any",
