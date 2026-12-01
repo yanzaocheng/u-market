@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="none">
+  <rect width="600" height="600" fill="#f3f2ee"/>
+  <ellipse cx="300" cy="422" rx="170" ry="15" fill="#e3e1db"/>
+  <rect x="140" y="196" width="320" height="206" rx="16" fill="#27272a"/>
+  <rect x="140" y="196" width="320" height="58" rx="14" fill="#d4d4d8"/>
+  <rect x="180" y="176" width="68" height="22" rx="5" fill="#a1a1aa"/>
+  <circle cx="316" cy="306" r="74" fill="#18181b" stroke="#d4d4d8" stroke-width="8"/>
+  <circle cx="316" cy="306" r="46" fill="#27272a" stroke="#52525b" stroke-width="3"/>
+  <circle cx="316" cy="306" r="22" fill="#ea580c"/>
+  <circle cx="326" cy="294" r="6" fill="#f4f4f5"/>
+  <rect x="172" y="214" width="38" height="22" rx="4" fill="#18181b"/>
+  <text x="48" y="544" fill="#71717a" font-family="ui-monospace,monospace" font-size="13" letter-spacing="1.5">FUJIFILM X100V · SHUTTER 3,200</text>
+</svg>

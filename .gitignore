@@ -1,0 +1,30 @@
+# Dependencies & Build Artifacts
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Local Databases
+prisma/*.db
+prisma/*.db-journal
+prisma/*.db-shm
+prisma/*.db-wal
+
+# User Uploads
+uploads/*
+!uploads/.gitkeep
+
+# Private Server Deployment Scripts (keep local, use *.example in repo)
+deploy/ecosystem.config.cjs
+deploy/Caddyfile.snippet
+tools/deploy.sh
+
+# Local Agent Tooling
+.agents/
+skills-lock.json

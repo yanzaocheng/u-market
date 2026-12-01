@@ -1,0 +1,17 @@
+{
+  "name": "U-Market 优市 USDT 个人交易商城",
+  "short_name": "优市 U-Market",
+  "description": "个人自由买卖实物与数字商品的 USDT 多链担保交易商城",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#faf9f7",
+  "theme_color": "#ea580c",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

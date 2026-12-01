@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="none">
+  <rect width="600" height="600" fill="#efeff1"/>
+  <rect x="108" y="168" width="384" height="252" rx="16" fill="#ffffff" stroke="#d4d4d8" stroke-width="2"/>
+  <text x="142" y="218" fill="#71717a" font-family="ui-monospace,monospace" font-size="12" letter-spacing="1.5">CLOUD COMPUTE CREDIT</text>
+  <text x="142" y="294" fill="#18181b" font-family="ui-monospace,monospace" font-size="56" font-weight="700">$50</text>
+  <text x="266" y="294" fill="#71717a" font-family="ui-monospace,monospace" font-size="18">USD VOUCHER</text>
+  <line x1="142" y1="336" x2="458" y2="336" stroke="#e4e4e7" stroke-width="1.5"/>
+  <text x="142" y="376" fill="#c2410c" font-family="ui-monospace,monospace" font-size="13" font-weight="600">VALID 12 MONTHS · AUTO KEY</text>
+  <text x="48" y="544" fill="#71717a" font-family="ui-monospace,monospace" font-size="13" letter-spacing="1.5">DIGITAL VOUCHER · INSTANT ISSUE</text>
+</svg>

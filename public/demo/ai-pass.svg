@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="none">
+  <rect width="600" height="600" fill="#f4f4f5"/>
+  <rect x="92" y="168" width="416" height="254" rx="16" fill="#18181b"/>
+  <rect x="92" y="168" width="416" height="254" rx="16" stroke="#27272a" stroke-width="2"/>
+  <circle cx="132" cy="212" r="5" fill="#f97316"/>
+  <text x="148" y="217" fill="#a1a1aa" font-family="ui-monospace,monospace" font-size="12" letter-spacing="1.5">DIGITAL LICENSE · AUTO DELIVERY</text>
+  <text x="128" y="286" fill="#fafaf9" font-family="system-ui,sans-serif" font-size="34" font-weight="700" letter-spacing="-0.5">AI Coding Pro</text>
+  <text x="128" y="320" fill="#a1a1aa" font-family="system-ui,sans-serif" font-size="16">30-Day Solo Redeem Voucher</text>
+  <line x1="128" y1="354" x2="472" y2="354" stroke="#27272a" stroke-width="1.5"/>
+  <text x="128" y="388" fill="#fdba74" font-family="ui-monospace,monospace" font-size="14" letter-spacing="1.5">KEY · XXXX-XXXX-XXXX</text>
+  <text x="48" y="544" fill="#71717a" font-family="ui-monospace,monospace" font-size="13" letter-spacing="1.5">INSTANT CODE · ESCROW VERIFIED</text>
+</svg>

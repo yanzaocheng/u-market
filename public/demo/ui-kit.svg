@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="none">
+  <rect width="600" height="600" fill="#f4f4f2"/>
+  <rect x="92" y="148" width="416" height="288" rx="14" fill="#ffffff" stroke="#d4d4d8" stroke-width="2"/>
+  <line x1="92" y1="188" x2="508" y2="188" stroke="#e4e4e7" stroke-width="1.5"/>
+  <circle cx="116" cy="168" r="5" fill="#d4d4d8"/><circle cx="134" cy="168" r="5" fill="#d4d4d8"/><circle cx="152" cy="168" r="5" fill="#d4d4d8"/>
+  <rect x="116" y="210" width="94" height="202" rx="8" fill="#f4f4f5"/>
+  <rect x="228" y="210" width="256" height="92" rx="8" fill="#18181b"/>
+  <text x="250" y="250" fill="#fafaf9" font-family="ui-monospace,monospace" font-size="14" font-weight="600">DESIGN SYSTEM v3.0</text>
+  <text x="250" y="276" fill="#a1a1aa" font-family="ui-monospace,monospace" font-size="12">120+ Figma + Next.js Components</text>
+  <rect x="228" y="318" width="120" height="94" rx="8" fill="#f4f4f5" stroke="#e4e4e7" stroke-width="1.5"/>
+  <rect x="364" y="318" width="120" height="94" rx="8" fill="#fff7ed" stroke="#fed7aa" stroke-width="1.5"/>
+  <text x="48" y="544" fill="#71717a" font-family="ui-monospace,monospace" font-size="13" letter-spacing="1.5">UI KIT · SOURCE CODE DOWNLOAD</text>
+</svg>

@@ -1,0 +1,9 @@
+# Example Caddy reverse proxy with automatic HTTPS
+your-domain.com {
+	encode zstd gzip
+	header -Server
+	reverse_proxy 127.0.0.1:3000 {
+		lb_try_duration 30s
+		lb_try_interval 250ms
+	}
+}

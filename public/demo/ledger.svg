@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="none">
+  <rect width="600" height="600" fill="#ecece9"/>
+  <ellipse cx="300" cy="396" rx="170" ry="14" fill="#dcdcd8"/>
+  <rect x="130" y="232" width="340" height="132" rx="18" fill="#18181b"/>
+  <rect x="148" y="250" width="196" height="96" rx="10" fill="#27272a" stroke="#3f3f46" stroke-width="2"/>
+  <rect x="166" y="274" width="160" height="48" rx="4" fill="#09090b"/>
+  <text x="246" y="303" text-anchor="middle" fill="#e4e4e7" font-family="ui-monospace,monospace" font-size="14" letter-spacing="2">LEDGER NANO X</text>
+  <circle cx="404" cy="298" r="32" fill="#d4d4d8"/>
+  <circle cx="404" cy="298" r="11" fill="#18181b"/>
+  <text x="48" y="544" fill="#71717a" font-family="ui-monospace,monospace" font-size="13" letter-spacing="1.5">HARDWARE WALLET · SEALED BOX</text>
+</svg>

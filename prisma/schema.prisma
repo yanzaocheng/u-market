@@ -1,0 +1,308 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String   @id @default(cuid())
+  email         String   @unique
+  username      String   @unique
+  passwordHash  String
+  avatarUrl     String?
+  bio           String?
+  role          String   @default("USER") // USER | ADMIN
+  isBanned      Boolean  @default(false)
+  walletAddress String?
+  balanceMicro  BigInt   @default(0) // Available withdrawable USDT (1 USDT = 1_000_000)
+  frozenMicro   BigInt   @default(0) // Frozen USDT pending withdrawal review
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  products         Product[]
+  addresses        ShippingAddress[]
+  cartItems        CartItem[]
+  buyerOrders      Order[]             @relation("BuyerOrders")
+  sellerOrders     Order[]             @relation("SellerOrders")
+  ledgers          WalletLedger[]
+  withdrawals      WithdrawalRequest[]
+  writtenReviews   Review[]            @relation("BuyerReviews")
+  receivedReviews  Review[]            @relation("SellerReviews")
+  messages         Message[]
+  conversationsA   Conversation[]      @relation("ConversationUserA")
+  conversationsB   Conversation[]      @relation("ConversationUserB")
+  chatMessages     ChatMessage[]       @relation("ChatMessageSender")
+}
+
+model Category {
+  id        String    @id @default(cuid())
+  slug      String    @unique
+  name      String
+  icon      String    @default("Package")
+  sortOrder Int       @default(0)
+  products  Product[]
+}
+
+model ShippingAddress {
+  id            String   @id @default(cuid())
+  userId        String
+  recipientName String
+  phone         String
+  region        String
+  detailAddress String
+  isDefault     Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Product {
+  id                  String   @id @default(cuid())
+  sellerId            String
+  categoryId          String
+  title               String
+  description         String
+  imagesJson          String   @default("[]") // JSON string[]
+  productType         String   @default("PHYSICAL") // PHYSICAL | VIRTUAL
+  virtualDeliveryMode String?  // AUTO_STOCK | MANUAL
+  priceMicro          BigInt
+  stock               Int      @default(1)
+  condition           String   @default("NEW") // NEW | LIKE_NEW | GOOD | DIGITAL
+  status              String   @default("ACTIVE") // ACTIVE | PAUSED | SOLD_OUT | REMOVED
+  salesCount          Int      @default(0)
+  viewCount           Int      @default(0)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  seller        User               @relation(fields: [sellerId], references: [id], onDelete: Cascade)
+  category      Category           @relation(fields: [categoryId], references: [id])
+  virtualStocks VirtualStockItem[]
+  cartItems     CartItem[]
+  orderItems            OrderItem[]
+  reviews               Review[]
+  messages              Message[]
+  conversationsContext  Conversation[]     @relation("ConversationProduct")
+  chatMessagesContext   ChatMessage[]      @relation("ChatMessageProduct")
+
+  @@index([status, createdAt])
+  @@index([sellerId])
+  @@index([categoryId])
+  @@index([productType])
+}
+
+model VirtualStockItem {
+  id        String    @id @default(cuid())
+  productId String
+  content   String
+  isUsed    Boolean   @default(false)
+  orderId   String?
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId, isUsed])
+}
+
+model CartItem {
+  id        String   @id @default(cuid())
+  userId    String
+  productId String
+  quantity  Int      @default(1)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
+  @@index([userId])
+}
+
+model Order {
+  id                     String    @id @default(cuid())
+  orderNo                String    @unique
+  buyerId                String
+  sellerId               String
+  productType            String    // PHYSICAL | VIRTUAL
+  status                 String    @default("PENDING_PAYMENT")
+  subtotalMicro          BigInt
+  platformFeeMicro       BigInt
+  sellerNetMicro         BigInt
+  payChain               String    // TRC20 | BSC | POLYGON | ETH
+  payToAddress           String
+  payAmountMicro         BigInt
+  payExpiresAt           DateTime
+  paidAt                 DateTime?
+  txHash                 String?   @unique
+  buyerNote              String?
+  shippingSnapshotJson   String?
+  trackingCarrier        String?
+  trackingNumber         String?
+  virtualDeliveryContent String?
+  shippedAt              DateTime?
+  completedAt            DateTime?
+  autoConfirmAt          DateTime?
+  refundReason           String?
+  refundRequestedAt      DateTime?
+  adminResolutionNote    String?
+  createdAt              DateTime  @default(now())
+  updatedAt              DateTime  @updatedAt
+
+  buyer  User        @relation("BuyerOrders", fields: [buyerId], references: [id])
+  seller User        @relation("SellerOrders", fields: [sellerId], references: [id])
+  items                OrderItem[]
+  review               Review?
+  conversationsContext Conversation[] @relation("ConversationOrder")
+  chatMessagesContext  ChatMessage[]  @relation("ChatMessageOrder")
+
+  @@index([buyerId, createdAt])
+  @@index([sellerId, createdAt])
+  @@index([status, payChain, payToAddress])
+}
+
+model OrderItem {
+  id             String @id @default(cuid())
+  orderId        String
+  productId      String
+  titleSnapshot  String
+  imageSnapshot  String
+  unitPriceMicro BigInt
+  quantity       Int
+
+  order   Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id])
+
+  @@index([orderId])
+}
+
+model WalletLedger {
+  id                String   @id @default(cuid())
+  userId            String
+  orderId           String?
+  withdrawalId      String?
+  type              String   // ESCROW_RELEASE | REFUND_CREDIT | WITHDRAW_FREEZE | WITHDRAW_COMPLETE | WITHDRAW_REJECT_UNFREEZE | ADMIN_ADJUST
+  amountMicro       BigInt   // Delta on available balanceMicro
+  frozenDeltaMicro  BigInt   @default(0) // Delta on frozenMicro
+  balanceAfterMicro BigInt
+  frozenAfterMicro  BigInt   @default(0)
+  note              String
+  createdAt         DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+model WithdrawalRequest {
+  id              String    @id @default(cuid())
+  userId          String
+  chain           String    // TRC20 | BSC | POLYGON | ETH
+  toAddress       String
+  amountMicro     BigInt
+  networkFeeMicro BigInt
+  netAmountMicro  BigInt
+  status          String    @default("PENDING") // PENDING | PAID | REJECTED
+  payoutTxHash    String?
+  adminNote       String?
+  createdAt       DateTime  @default(now())
+  reviewedAt      DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([status, createdAt])
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  orderId   String   @unique
+  productId String
+  buyerId   String
+  sellerId  String
+  rating    Int
+  comment   String
+  createdAt DateTime @default(now())
+
+  order   Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  buyer   User    @relation("BuyerReviews", fields: [buyerId], references: [id])
+  seller  User    @relation("SellerReviews", fields: [sellerId], references: [id])
+
+  @@index([productId, createdAt])
+  @@index([sellerId])
+}
+
+model Message {
+  id        String   @id @default(cuid())
+  productId String
+  senderId  String
+  content   String
+  createdAt DateTime @default(now())
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  sender  User    @relation(fields: [senderId], references: [id], onDelete: Cascade)
+
+  @@index([productId, createdAt])
+}
+
+model PlatformConfig {
+  id                   String   @id @default("default")
+  platformFeeBps       Int      @default(200)
+  paymentExpiryMinutes Int      @default(30)
+  trc20Address         String   @default("TYMwiDu22V6XG3yk6W9cTVBz48okKLRczh")
+  bscAddress           String   @default("0x71C7656EC7ab88b098defB751B7401B5f6d8976F")
+  polygonAddress       String   @default("0x71C7656EC7ab88b098defB751B7401B5f6d8976F")
+  ethAddress           String   @default("0x71C7656EC7ab88b098defB751B7401B5f6d8976F")
+  allowMockPayment     Boolean  @default(true)
+  updatedAt            DateTime @updatedAt
+}
+
+model Conversation {
+  id              String    @id @default(cuid())
+  userAId         String
+  userBId         String
+  lastProductId   String?
+  lastOrderId     String?
+  lastMessageText String?
+  lastMessageAt   DateTime  @default(now())
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  userA       User          @relation("ConversationUserA", fields: [userAId], references: [id], onDelete: Cascade)
+  userB       User          @relation("ConversationUserB", fields: [userBId], references: [id], onDelete: Cascade)
+  lastProduct Product?      @relation("ConversationProduct", fields: [lastProductId], references: [id], onDelete: SetNull)
+  lastOrder   Order?        @relation("ConversationOrder", fields: [lastOrderId], references: [id], onDelete: SetNull)
+  messages    ChatMessage[]
+
+  @@unique([userAId, userBId])
+  @@index([userAId, lastMessageAt])
+  @@index([userBId, lastMessageAt])
+}
+
+model ChatMessage {
+  id             String   @id @default(cuid())
+  conversationId String
+  senderId       String
+  msgType        String   @default("TEXT") // TEXT | IMAGE | PRODUCT_CARD | ORDER_CARD
+  content        String
+  imageUrl       String?
+  productId      String?
+  orderId        String?
+  isRead         Boolean  @default(false)
+  createdAt      DateTime @default(now())
+
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  sender       User         @relation("ChatMessageSender", fields: [senderId], references: [id], onDelete: Cascade)
+  product      Product?     @relation("ChatMessageProduct", fields: [productId], references: [id], onDelete: SetNull)
+  order        Order?       @relation("ChatMessageOrder", fields: [orderId], references: [id], onDelete: SetNull)
+
+  @@index([conversationId, createdAt])
+  @@index([conversationId, senderId, isRead])
+}

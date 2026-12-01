@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="none">
+  <rect width="600" height="600" fill="#f4f4f2"/>
+  <ellipse cx="300" cy="408" rx="205" ry="18" fill="#e4e4e2"/>
+  <rect x="76" y="210" width="448" height="192" rx="18" fill="#27272a" stroke="#18181b" stroke-width="3"/>
+  <rect x="96" y="228" width="408" height="156" rx="10" fill="#18181b"/>
+  <g fill="#f4f4f5">
+    <rect x="112" y="242" width="36" height="28" rx="4"/><rect x="155" y="242" width="36" height="28" rx="4"/><rect x="198" y="242" width="36" height="28" rx="4"/><rect x="241" y="242" width="36" height="28" rx="4"/><rect x="284" y="242" width="36" height="28" rx="4"/><rect x="327" y="242" width="36" height="28" rx="4"/><rect x="370" y="242" width="36" height="28" rx="4"/><rect x="413" y="242" width="75" height="28" rx="4" fill="#d4d4d8"/>
+    <rect x="112" y="278" width="52" height="28" rx="4" fill="#d4d4d8"/><rect x="171" y="278" width="36" height="28" rx="4"/><rect x="214" y="278" width="36" height="28" rx="4"/><rect x="257" y="278" width="36" height="28" rx="4"/><rect x="300" y="278" width="36" height="28" rx="4"/><rect x="343" y="278" width="36" height="28" rx="4"/><rect x="386" y="278" width="102" height="28" rx="4" fill="#ea580c"/>
+    <rect x="112" y="314" width="66" height="28" rx="4" fill="#d4d4d8"/><rect x="185" y="314" width="184" height="28" rx="4"/><rect x="376" y="314" width="48" height="28" rx="4"/><rect x="431" y="314" width="57" height="28" rx="4" fill="#52525b"/>
+  </g>
+  <text x="48" y="544" fill="#71717a" font-family="ui-monospace,monospace" font-size="13" letter-spacing="1.5">KEYCHRON Q1 PRO · CNC ALUMINUM</text>
+</svg>
