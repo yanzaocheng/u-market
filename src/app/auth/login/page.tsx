@@ -10,7 +10,7 @@ function LoginFormInner() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const nextUrl = searchParams.get("next") || "/";
-  const { refreshAuth, toast } = useAuth();
+  const { demoMode, refreshAuth, toast } = useAuth();
   const { dict } = useI18n();
 
   const [account, setAccount] = useState("");
@@ -95,37 +95,39 @@ function LoginFormInner() {
           </button>
         </form>
 
-        <div className="mt-6 pt-5 border-t border-zinc-200">
-          <div className="text-xs font-medium text-zinc-500 mb-2.5">
-            {dict.auth.demoQuickFill}
+        {demoMode && (
+          <div className="mt-6 pt-5 border-t border-zinc-200">
+            <div className="text-xs font-medium text-zinc-500 mb-2.5">
+              {dict.auth.demoQuickFill}
+            </div>
+            <div className="space-y-1.5">
+              <button
+                type="button"
+                onClick={() => quickFill("bob@umall.demo", "Demo123!")}
+                className="w-full flex items-center justify-between px-3 py-2 rounded-lg border border-zinc-200 hover:border-zinc-900 text-xs transition-colors cursor-pointer"
+              >
+                <span className="font-medium text-zinc-900">{dict.auth.demoBob}</span>
+                <span className="font-mono-num text-zinc-400">bob@umall.demo</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => quickFill("alice@umall.demo", "Demo123!")}
+                className="w-full flex items-center justify-between px-3 py-2 rounded-lg border border-zinc-200 hover:border-zinc-900 text-xs transition-colors cursor-pointer"
+              >
+                <span className="font-medium text-zinc-900">{dict.auth.demoAlice}</span>
+                <span className="font-mono-num text-zinc-400">alice@umall.demo</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => quickFill("admin@umall.demo", "Admin123!")}
+                className="w-full flex items-center justify-between px-3 py-2 rounded-lg border border-zinc-200 hover:border-orange-600 text-xs transition-colors cursor-pointer"
+              >
+                <span className="font-medium text-orange-700">{dict.auth.demoAdmin}</span>
+                <span className="font-mono-num text-zinc-400">admin@umall.demo</span>
+              </button>
+            </div>
           </div>
-          <div className="space-y-1.5">
-            <button
-              type="button"
-              onClick={() => quickFill("bob@umall.demo", "Demo123!")}
-              className="w-full flex items-center justify-between px-3 py-2 rounded-lg border border-zinc-200 hover:border-zinc-900 text-xs transition-colors cursor-pointer"
-            >
-              <span className="font-medium text-zinc-900">{dict.auth.demoBob}</span>
-              <span className="font-mono-num text-zinc-400">bob@umall.demo</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => quickFill("alice@umall.demo", "Demo123!")}
-              className="w-full flex items-center justify-between px-3 py-2 rounded-lg border border-zinc-200 hover:border-zinc-900 text-xs transition-colors cursor-pointer"
-            >
-              <span className="font-medium text-zinc-900">{dict.auth.demoAlice}</span>
-              <span className="font-mono-num text-zinc-400">alice@umall.demo</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => quickFill("admin@umall.demo", "Admin123!")}
-              className="w-full flex items-center justify-between px-3 py-2 rounded-lg border border-zinc-200 hover:border-orange-600 text-xs transition-colors cursor-pointer"
-            >
-              <span className="font-medium text-orange-700">{dict.auth.demoAdmin}</span>
-              <span className="font-mono-num text-zinc-400">admin@umall.demo</span>
-            </button>
-          </div>
-        </div>
+        )}
 
         <p className="mt-5 text-center text-xs text-zinc-500">
           {dict.auth.noAccount}{" "}

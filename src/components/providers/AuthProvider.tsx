@@ -28,6 +28,7 @@ interface AppContextValue {
   user: AuthUser | null;
   cartCount: number;
   unreadChatCount: number;
+  demoMode: boolean;
   loading: boolean;
   refreshAuth: () => Promise<void>;
   refreshUnreadChat: () => Promise<void>;
@@ -44,6 +45,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [cartCount, setCartCount] = useState(0);
   const [unreadChatCount, setUnreadChatCount] = useState(0);
+  const [demoMode, setDemoMode] = useState(false);
   const [loading, setLoading] = useState(true);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
 
@@ -66,6 +68,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setUser(data.user ?? null);
         setCartCount(data.cartCount ?? 0);
         setUnreadChatCount(data.unreadChatCount ?? 0);
+        setDemoMode(Boolean(data.demoMode));
       }
     } catch {
       // ignore network error
@@ -119,6 +122,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         user,
         cartCount,
         unreadChatCount,
+        demoMode,
         loading,
         refreshAuth,
         refreshUnreadChat,

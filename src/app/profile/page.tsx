@@ -3,7 +3,7 @@
 import React, { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Trash2, LogOut, ArrowUpRight, Globe } from "lucide-react";
+import { Trash2, LogOut, ArrowUpRight, Globe, KeyRound } from "lucide-react";
 import { useAuth } from "@/components/providers/AuthProvider";
 import { useI18n } from "@/components/providers/I18nProvider";
 import { LOCALE_META, SUPPORTED_LOCALES } from "@/lib/i18n/config";
@@ -27,6 +27,12 @@ export default function ProfilePage() {
   const [bio, setBio] = useState("");
   const [walletAddress, setWalletAddress] = useState("");
   const [saving, setSaving] = useState(false);
+
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newEmail, setNewEmail] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [savingCreds, setSavingCreds] = useState(false);
 
   const [addresses, setAddresses] = useState<Address[]>([]);
   const [showAdd, setShowAdd] = useState(false);
@@ -72,6 +78,44 @@ export default function ProfilePage() {
       toast(t.profileSaved, "success");
     } finally {
       setSaving(false);
+    }
+  };
+
+  const handleSaveCredentials = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmedEmail = newEmail.trim();
+    if (!trimmedEmail && !newPassword) {
+      toast(t.credentialsNothingChanged, "error");
+      return;
+    }
+    if (newPassword && newPassword !== confirmPassword) {
+      toast(t.passwordMismatch, "error");
+      return;
+    }
+    setSavingCreds(true);
+    try {
+      const res = await fetch("/api/auth/credentials", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          currentPassword,
+          newEmail: trimmedEmail || undefined,
+          newPassword: newPassword || undefined,
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        toast(json.error || t.saveFailed, "error");
+        return;
+      }
+      setCurrentPassword("");
+      setNewEmail("");
+      setNewPassword("");
+      setConfirmPassword("");
+      await refreshAuth();
+      toast(t.credentialsSaved, "success");
+    } finally {
+      setSavingCreds(false);
     }
   };
 
@@ -324,6 +368,86 @@ export default function ProfilePage() {
             className="px-5 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white text-xs sm:text-sm font-semibold cursor-pointer"
           >
             {saving ? dict.common.saving : dict.common.save}
+          </button>
+        </form>
+      </section>
+
+      {/* Account Security: Change Login Email & Password */}
+      <section className="bg-white rounded-xl border border-zinc-200 p-5 sm:p-6">
+        <div className="mb-4">
+          <h2 className="text-sm font-bold text-zinc-950 flex items-center gap-1.5">
+            <KeyRound className="w-4 h-4 text-orange-600" />
+            {t.securityTitle}
+          </h2>
+          <p className="text-xs text-zinc-500 mt-1">{t.securityDesc}</p>
+        </div>
+
+        <form onSubmit={handleSaveCredentials} className="space-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-medium text-zinc-700 mb-1.5">
+                {t.currentPasswordLabel}
+              </label>
+              <input
+                type="password"
+                required
+                value={currentPassword}
+                onChange={(e) => setCurrentPassword(e.target.value)}
+                placeholder={t.currentPasswordPlaceholder}
+                className="w-full px-3.5 py-2 rounded-lg border border-zinc-300 text-sm outline-none focus:border-zinc-900"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-medium text-zinc-700 mb-1.5">
+                {t.newEmailLabel}
+              </label>
+              <input
+                type="email"
+                value={newEmail}
+                onChange={(e) => setNewEmail(e.target.value)}
+                placeholder={t.newEmailPlaceholder}
+                className="w-full px-3.5 py-2 rounded-lg border border-zinc-300 font-mono-num text-xs sm:text-sm outline-none focus:border-zinc-900"
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-medium text-zinc-700 mb-1.5">
+                {t.newPasswordLabel}
+              </label>
+              <input
+                type="password"
+                minLength={6}
+                value={newPassword}
+                onChange={(e) => setNewPassword(e.target.value)}
+                placeholder={t.newPasswordPlaceholder}
+                className="w-full px-3.5 py-2 rounded-lg border border-zinc-300 text-sm outline-none focus:border-zinc-900"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-medium text-zinc-700 mb-1.5">
+                {t.confirmPasswordLabel}
+              </label>
+              <input
+                type="password"
+                minLength={6}
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                placeholder={t.confirmPasswordPlaceholder}
+                className="w-full px-3.5 py-2 rounded-lg border border-zinc-300 text-sm outline-none focus:border-zinc-900"
+              />
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            disabled={savingCreds}
+            className="px-5 py-2 rounded-lg bg-orange-600 hover:bg-orange-700 disabled:opacity-60 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+          >
+            {savingCreds ? dict.common.saving : t.credentialsSaveBtn}
           </button>
         </form>
       </section>

@@ -25,7 +25,7 @@ let categoryId: string;
 
 beforeAll(async () => {
   if (fs.existsSync(testDbPath)) fs.unlinkSync(testDbPath);
-  execSync("npx prisma db push --skip-generate", {
+  execSync("pnpm exec prisma db push --skip-generate", {
     env: { ...process.env, DATABASE_URL: testDbUrl },
     stdio: "pipe",
   });
@@ -54,10 +54,10 @@ beforeAll(async () => {
     },
   });
   buyerId = buyer.id;
-});
+}, 30_000);
 
 afterAll(async () => {
-  await db.$disconnect();
+  if (db) await db.$disconnect();
   if (fs.existsSync(testDbPath)) fs.unlinkSync(testDbPath);
 });
 

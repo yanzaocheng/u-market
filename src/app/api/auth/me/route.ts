@@ -5,12 +5,21 @@ import { prisma } from "@/lib/prisma";
 import { handleApiError } from "@/lib/errors";
 import { serializeUser } from "@/lib/serialize";
 import { getUnreadChatCount } from "@/lib/chat";
+import { getLivePlatformConfig } from "@/lib/platform-config";
 
 export async function GET() {
   try {
-    const user = await getCurrentUser();
+    const [user, cfg] = await Promise.all([
+      getCurrentUser(),
+      getLivePlatformConfig(),
+    ]);
     if (!user) {
-      return NextResponse.json({ user: null, cartCount: 0, unreadChatCount: 0 });
+      return NextResponse.json({
+        user: null,
+        cartCount: 0,
+        unreadChatCount: 0,
+        demoMode: cfg.allowMockPayment,
+      });
     }
 
     const [cartAgg, unreadChatCount] = await Promise.all([
@@ -25,6 +34,7 @@ export async function GET() {
       user: serializeUser(user),
       cartCount: cartAgg._sum.quantity ?? 0,
       unreadChatCount,
+      demoMode: cfg.allowMockPayment,
     });
   } catch (err) {
     return handleApiError(err);
