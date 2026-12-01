@@ -4,6 +4,7 @@ import React, { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
 import { X, ArrowUpRight } from "lucide-react";
+import { useAuth } from "@/components/providers/AuthProvider";
 import { useI18n } from "@/components/providers/I18nProvider";
 import { ProductCard, type ProductCardItem } from "@/components/products/ProductCard";
 
@@ -23,7 +24,9 @@ export function MarketplaceClient({
 }) {
   const searchParams = useSearchParams();
   const router = useRouter();
+  const { user } = useAuth();
   const { dict, tCategory } = useI18n();
+  const isAdmin = user?.role === "ADMIN";
 
   const urlQuery = searchParams.get("q") || "";
   const [category, setCategory] = useState(searchParams.get("category") || "all");
@@ -115,10 +118,11 @@ export function MarketplaceClient({
                 {products.length} {dict.common.units}
               </div>
               <Link
-                href="/sell"
+                href={isAdmin ? "/admin" : "/sell"}
                 className="inline-flex items-center gap-0.5 text-[10px] font-semibold text-orange-600 hover:underline mt-0.5"
               >
-                {dict.store.specActiveCta} <ArrowUpRight className="w-3 h-3" />
+                {isAdmin ? dict.nav.admin : dict.store.specActiveCta}{" "}
+                <ArrowUpRight className="w-3 h-3" />
               </Link>
             </div>
           </div>

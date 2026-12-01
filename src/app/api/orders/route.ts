@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
-import { requireAuth } from "@/lib/auth";
+import { requireAuth, requireMarketplaceUser } from "@/lib/auth";
 import { handleApiError } from "@/lib/errors";
 import { createEscrowOrder, expireStaleOrders } from "@/lib/escrow";
 import { serializeOrder } from "@/lib/serialize";
@@ -66,7 +66,7 @@ const createOrderSchema = z.object({
 
 export async function POST(req: Request) {
   try {
-    const user = await requireAuth();
+    const user = await requireMarketplaceUser();
     const data = createOrderSchema.parse(await req.json());
 
     const order = await createEscrowOrder({

@@ -116,3 +116,15 @@ export async function requireAdmin() {
   }
   return user;
 }
+
+export async function requireMarketplaceUser() {
+  const user = await requireAuth();
+  if (user.role === "ADMIN") {
+    throw new AppError(
+      "管理员账号仅限平台总后台治理，不可发布商品、加入购物车或下单购买",
+      403,
+      "ADMIN_MARKETPLACE_FORBIDDEN"
+    );
+  }
+  return user;
+}

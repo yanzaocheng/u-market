@@ -28,6 +28,11 @@ export const zh = {
     closeNotification: "关闭通知",
     sellerFallback: "个人卖家",
     units: "件",
+    adminTradeBlockedTitle: "管理员账号仅用于平台总后台治理",
+    adminTradeBlockedDesc:
+      "为保障 C2C 担保与纠纷仲裁的公正性，管理员账号不可发布商品、加入购物车或下单购买。如需以个人身份交易，请切换普通用户账号。",
+    adminGoConsole: "前往平台总后台",
+    adminManageInConsole: "在总后台管理此商品",
   },
   nav: {
     searchPlaceholder: "搜索数码、硬件钱包、虚拟卡密、源码...",

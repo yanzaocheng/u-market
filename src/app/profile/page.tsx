@@ -199,67 +199,8 @@ export default function ProfilePage() {
           </button>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-5 divide-y sm:divide-y-0 divide-x divide-zinc-200">
-          <Link
-            href="/wallet"
-            className="p-4 hover:bg-zinc-50 transition-colors flex flex-col justify-between"
-          >
-            <span className="text-[11px] text-zinc-500">{t.hubWallet}</span>
-            <div className="mt-1.5 flex items-center justify-between">
-              <span className="font-mono-num text-sm font-bold text-zinc-950">
-                {user.balanceUsdt} U
-              </span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-zinc-400" />
-            </div>
-          </Link>
-
-          <Link
-            href="/messages"
-            className="p-4 hover:bg-zinc-50 transition-colors flex flex-col justify-between"
-          >
-            <div className="flex items-center justify-between gap-1">
-              <span className="text-[11px] text-zinc-500">{t.hubMessages}</span>
-              {unreadChatCount > 0 && (
-                <span className="px-1.5 py-0.5 rounded-full bg-orange-600 text-white font-mono-num text-[10px] font-semibold">
-                  {unreadChatCount > 99 ? "99+" : unreadChatCount}
-                </span>
-              )}
-            </div>
-            <div className="mt-1.5 flex items-center justify-between">
-              <span className="text-sm font-semibold text-zinc-950">
-                {t.hubMessagesAction}
-              </span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-zinc-400" />
-            </div>
-          </Link>
-
-          <Link
-            href="/seller/products"
-            className="p-4 hover:bg-zinc-50 transition-colors flex flex-col justify-between"
-          >
-            <span className="text-[11px] text-zinc-500">{t.hubSeller}</span>
-            <div className="mt-1.5 flex items-center justify-between">
-              <span className="text-sm font-semibold text-zinc-950">
-                {t.hubSellerAction}
-              </span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-zinc-400" />
-            </div>
-          </Link>
-
-          <Link
-            href="/orders"
-            className="p-4 hover:bg-zinc-50 transition-colors flex flex-col justify-between"
-          >
-            <span className="text-[11px] text-zinc-500">{t.hubOrders}</span>
-            <div className="mt-1.5 flex items-center justify-between">
-              <span className="text-sm font-semibold text-zinc-950">
-                {t.hubOrdersAction}
-              </span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-zinc-400" />
-            </div>
-          </Link>
-
-          {user.role === "ADMIN" ? (
+        {user.role === "ADMIN" ? (
+          <div className="grid grid-cols-2 divide-x divide-zinc-200">
             <Link
               href="/admin"
               className="p-4 hover:bg-orange-50/50 transition-colors flex flex-col justify-between"
@@ -274,7 +215,88 @@ export default function ProfilePage() {
                 <ArrowUpRight className="w-3.5 h-3.5 text-orange-700" />
               </div>
             </Link>
-          ) : (
+
+            <Link
+              href="/messages"
+              className="p-4 hover:bg-zinc-50 transition-colors flex flex-col justify-between"
+            >
+              <div className="flex items-center justify-between gap-1">
+                <span className="text-[11px] text-zinc-500">{t.hubMessages}</span>
+                {unreadChatCount > 0 && (
+                  <span className="px-1.5 py-0.5 rounded-full bg-orange-600 text-white font-mono-num text-[10px] font-semibold">
+                    {unreadChatCount > 99 ? "99+" : unreadChatCount}
+                  </span>
+                )}
+              </div>
+              <div className="mt-1.5 flex items-center justify-between">
+                <span className="text-sm font-semibold text-zinc-950">
+                  {t.hubMessagesAction}
+                </span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-zinc-400" />
+              </div>
+            </Link>
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 sm:grid-cols-5 divide-y sm:divide-y-0 divide-x divide-zinc-200">
+            <Link
+              href="/wallet"
+              className="p-4 hover:bg-zinc-50 transition-colors flex flex-col justify-between"
+            >
+              <span className="text-[11px] text-zinc-500">{t.hubWallet}</span>
+              <div className="mt-1.5 flex items-center justify-between">
+                <span className="font-mono-num text-sm font-bold text-zinc-950">
+                  {user.balanceUsdt} U
+                </span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-zinc-400" />
+              </div>
+            </Link>
+
+            <Link
+              href="/messages"
+              className="p-4 hover:bg-zinc-50 transition-colors flex flex-col justify-between"
+            >
+              <div className="flex items-center justify-between gap-1">
+                <span className="text-[11px] text-zinc-500">{t.hubMessages}</span>
+                {unreadChatCount > 0 && (
+                  <span className="px-1.5 py-0.5 rounded-full bg-orange-600 text-white font-mono-num text-[10px] font-semibold">
+                    {unreadChatCount > 99 ? "99+" : unreadChatCount}
+                  </span>
+                )}
+              </div>
+              <div className="mt-1.5 flex items-center justify-between">
+                <span className="text-sm font-semibold text-zinc-950">
+                  {t.hubMessagesAction}
+                </span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-zinc-400" />
+              </div>
+            </Link>
+
+            <Link
+              href="/seller/products"
+              className="p-4 hover:bg-zinc-50 transition-colors flex flex-col justify-between"
+            >
+              <span className="text-[11px] text-zinc-500">{t.hubSeller}</span>
+              <div className="mt-1.5 flex items-center justify-between">
+                <span className="text-sm font-semibold text-zinc-950">
+                  {t.hubSellerAction}
+                </span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-zinc-400" />
+              </div>
+            </Link>
+
+            <Link
+              href="/orders"
+              className="p-4 hover:bg-zinc-50 transition-colors flex flex-col justify-between"
+            >
+              <span className="text-[11px] text-zinc-500">{t.hubOrders}</span>
+              <div className="mt-1.5 flex items-center justify-between">
+                <span className="text-sm font-semibold text-zinc-950">
+                  {t.hubOrdersAction}
+                </span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-zinc-400" />
+              </div>
+            </Link>
+
             <Link
               href="/sell"
               className="p-4 hover:bg-zinc-50 transition-colors flex flex-col justify-between"
@@ -287,8 +309,8 @@ export default function ProfilePage() {
                 <ArrowUpRight className="w-3.5 h-3.5 text-orange-700" />
               </div>
             </Link>
-          )}
-        </div>
+          </div>
+        )}
       </section>
 
       {/* Language Preference Card */}
@@ -452,8 +474,9 @@ export default function ProfilePage() {
         </form>
       </section>
 
-      {/* Shipping Addresses */}
-      <section className="bg-white rounded-xl border border-zinc-200 p-5 sm:p-6 space-y-3">
+      {/* Shipping Addresses (Marketplace Users Only) */}
+      {user.role !== "ADMIN" && (
+        <section className="bg-white rounded-xl border border-zinc-200 p-5 sm:p-6 space-y-3">
         <div className="flex items-center justify-between">
           <h2 className="text-sm font-bold text-zinc-950">
             {t.addressBookTitle}
@@ -560,7 +583,8 @@ export default function ProfilePage() {
             ))}
           </div>
         )}
-      </section>
+        </section>
+      )}
     </div>
   );
 }

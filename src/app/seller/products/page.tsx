@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Plus, ExternalLink } from "lucide-react";
 import { useAuth } from "@/components/providers/AuthProvider";
 import { useI18n } from "@/components/providers/I18nProvider";
+import { AdminTradeBlockedCard } from "@/components/ui/AdminTradeBlockedCard";
 import { ProductTypeBadge } from "@/components/ui/Badges";
 
 interface SellerProduct {
@@ -131,6 +132,10 @@ export default function SellerProductsPage() {
         </Link>
       </div>
     );
+  }
+
+  if (!authLoading && user?.role === "ADMIN") {
+    return <AdminTradeBlockedCard />;
   }
 
   return (

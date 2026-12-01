@@ -33,7 +33,9 @@ function LoginFormInner() {
       }
       await refreshAuth();
       toast(`${dict.auth.welcomeBack}${json.user.username}`, "success");
-      router.push(nextUrl);
+      const target =
+        json.user.role === "ADMIN" && nextUrl === "/" ? "/admin" : nextUrl;
+      router.push(target);
     } finally {
       setSubmitting(false);
     }

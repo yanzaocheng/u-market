@@ -209,7 +209,8 @@ export default function ProductDetailPage({
   const { product, sellerSummary, reviews, messages } = data;
   const localized = localizeProduct(product.title, product.description);
   const isOwner = user?.id === product.sellerId;
-  const canBuy = product.status === "ACTIVE" && product.stock > 0 && !isOwner;
+  const isAdmin = user?.role === "ADMIN";
+  const canBuy = product.status === "ACTIVE" && product.stock > 0 && !isOwner && !isAdmin;
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-7 pb-12">
@@ -329,7 +330,14 @@ export default function ProductDetailPage({
             )}
 
             <div className="hidden lg:flex items-center gap-3">
-              {isOwner ? (
+              {isAdmin ? (
+                <Link
+                  href="/admin"
+                  className="w-full py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-sm font-semibold text-center transition-colors"
+                >
+                  {dict.common.adminManageInConsole}
+                </Link>
+              ) : isOwner ? (
                 <Link
                   href="/seller/products"
                   className="w-full py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-sm font-semibold text-center transition-colors"
@@ -567,15 +575,24 @@ export default function ProductDetailPage({
               </span>
             </button>
           )}
-          <Link
-            href="/cart"
-            className="min-w-[44px] min-h-[44px] flex flex-col items-center justify-center px-1.5 text-zinc-600"
-          >
-            <ShoppingBag className="w-5 h-5" />
-            <span className="text-[10px] font-medium">{dict.nav.cart}</span>
-          </Link>
+          {!isAdmin && (
+            <Link
+              href="/cart"
+              className="min-w-[44px] min-h-[44px] flex flex-col items-center justify-center px-1.5 text-zinc-600"
+            >
+              <ShoppingBag className="w-5 h-5" />
+              <span className="text-[10px] font-medium">{dict.nav.cart}</span>
+            </Link>
+          )}
 
-          {isOwner ? (
+          {isAdmin ? (
+            <Link
+              href="/admin"
+              className="flex-1 py-3 rounded-xl bg-zinc-900 text-white text-xs font-semibold text-center"
+            >
+              {dict.common.adminManageInConsole}
+            </Link>
+          ) : isOwner ? (
             <Link
               href="/seller/products"
               className="flex-1 py-3 rounded-xl bg-zinc-900 text-white text-xs font-semibold text-center"

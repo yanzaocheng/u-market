@@ -4,6 +4,7 @@ import React, { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import { useAuth } from "@/components/providers/AuthProvider";
 import { useI18n } from "@/components/providers/I18nProvider";
+import { AdminTradeBlockedCard } from "@/components/ui/AdminTradeBlockedCard";
 import { ChainBadge } from "@/components/ui/Badges";
 
 interface WalletData {
@@ -124,6 +125,10 @@ export default function WalletPage() {
         </Link>
       </div>
     );
+  }
+
+  if (!authLoading && user?.role === "ADMIN") {
+    return <AdminTradeBlockedCard />;
   }
 
   return (

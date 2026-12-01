@@ -13,6 +13,7 @@ import {
   LogOut,
   Globe,
   MessageSquare,
+  ShieldCheck,
 } from "lucide-react";
 import { useAuth } from "@/components/providers/AuthProvider";
 import { useI18n } from "@/components/providers/I18nProvider";
@@ -23,6 +24,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const { user, cartCount, unreadChatCount, logout } = useAuth();
   const { locale, toggleLocale, dict } = useI18n();
   const [searchInput, setSearchInput] = useState("");
+  const isAdmin = user?.role === "ADMIN";
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -86,33 +88,37 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     </span>
                   )}
                 </Link>
-                <Link
-                  href="/orders"
-                  className={`px-2.5 py-1.5 rounded-lg transition-colors ${
-                    pathname.startsWith("/orders")
-                      ? "text-zinc-950 bg-zinc-100 font-semibold"
-                      : "hover:text-zinc-950"
-                  }`}
-                >
-                  {dict.nav.orders}
-                </Link>
-                <Link
-                  href="/seller/products"
-                  className={`px-2.5 py-1.5 rounded-lg transition-colors ${
-                    pathname.startsWith("/seller")
-                      ? "text-zinc-950 bg-zinc-100 font-semibold"
-                      : "hover:text-zinc-950"
-                  }`}
-                >
-                  {dict.nav.sellerCenter}
-                </Link>
-                {user.role === "ADMIN" && (
+                {!isAdmin && (
+                  <>
+                    <Link
+                      href="/orders"
+                      className={`px-2.5 py-1.5 rounded-lg transition-colors ${
+                        pathname.startsWith("/orders")
+                          ? "text-zinc-950 bg-zinc-100 font-semibold"
+                          : "hover:text-zinc-950"
+                      }`}
+                    >
+                      {dict.nav.orders}
+                    </Link>
+                    <Link
+                      href="/seller/products"
+                      className={`px-2.5 py-1.5 rounded-lg transition-colors ${
+                        pathname.startsWith("/seller")
+                          ? "text-zinc-950 bg-zinc-100 font-semibold"
+                          : "hover:text-zinc-950"
+                      }`}
+                    >
+                      {dict.nav.sellerCenter}
+                    </Link>
+                  </>
+                )}
+                {isAdmin && (
                   <Link
                     href="/admin"
-                    className={`px-2.5 py-1.5 rounded-lg transition-colors ${
+                    className={`px-3 py-1.5 rounded-lg transition-colors ${
                       pathname.startsWith("/admin")
-                        ? "text-orange-800 bg-orange-50 font-semibold"
-                        : "text-orange-700 hover:bg-orange-50/70"
+                        ? "bg-orange-600 text-white font-semibold"
+                        : "bg-orange-50 text-orange-700 hover:bg-orange-100 font-semibold"
                     }`}
                   >
                     {dict.nav.admin}
@@ -136,39 +142,45 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <span>{locale === "zh" ? "EN" : "中文"}</span>
             </button>
 
-            <Link
-              href="/sell"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-orange-600 hover:bg-orange-700 active:scale-[0.985] text-white text-xs font-semibold transition-all"
-            >
-              <Plus className="w-3.5 h-3.5 stroke-[2.25]" />
-              {dict.nav.publishFull}
-            </Link>
+            {!isAdmin && (
+              <>
+                <Link
+                  href="/sell"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-orange-600 hover:bg-orange-700 active:scale-[0.985] text-white text-xs font-semibold transition-all"
+                >
+                  <Plus className="w-3.5 h-3.5 stroke-[2.25]" />
+                  {dict.nav.publishFull}
+                </Link>
 
-            <Link
-              href="/cart"
-              className="relative p-2 rounded-lg hover:bg-zinc-100 text-zinc-700 transition-colors"
-              title={dict.nav.cart}
-              aria-label={dict.nav.cart}
-            >
-              <ShoppingBag className="w-[18px] h-[18px]" />
-              {cartCount > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 min-w-4 h-4 px-1 rounded-full bg-orange-600 text-white font-mono-num text-[10px] font-semibold flex items-center justify-center">
-                  {cartCount > 99 ? "99+" : cartCount}
-                </span>
-              )}
-            </Link>
+                <Link
+                  href="/cart"
+                  className="relative p-2 rounded-lg hover:bg-zinc-100 text-zinc-700 transition-colors"
+                  title={dict.nav.cart}
+                  aria-label={dict.nav.cart}
+                >
+                  <ShoppingBag className="w-[18px] h-[18px]" />
+                  {cartCount > 0 && (
+                    <span className="absolute -top-0.5 -right-0.5 min-w-4 h-4 px-1 rounded-full bg-orange-600 text-white font-mono-num text-[10px] font-semibold flex items-center justify-center">
+                      {cartCount > 99 ? "99+" : cartCount}
+                    </span>
+                  )}
+                </Link>
+              </>
+            )}
 
             {user ? (
               <>
-                <Link
-                  href="/wallet"
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-zinc-200 hover:border-orange-400 bg-white text-zinc-900 font-mono-num text-xs font-semibold transition-colors"
-                  title={dict.nav.walletTitle}
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-orange-600" />
-                  {user.balanceUsdt}
-                  <span className="text-zinc-400 font-normal">U</span>
-                </Link>
+                {!isAdmin && (
+                  <Link
+                    href="/wallet"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-zinc-200 hover:border-orange-400 bg-white text-zinc-900 font-mono-num text-xs font-semibold transition-colors"
+                    title={dict.nav.walletTitle}
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-orange-600" />
+                    {user.balanceUsdt}
+                    <span className="text-zinc-400 font-normal">U</span>
+                  </Link>
+                )}
 
                 <Link
                   href="/profile"
@@ -265,12 +277,21 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   </span>
                 )}
               </Link>
-              <Link
-                href="/wallet"
-                className="shrink-0 px-2 py-1.5 rounded-lg border border-zinc-200 bg-white text-zinc-900 font-mono-num text-[11px] font-semibold"
-              >
-                {user.balanceUsdt} U
-              </Link>
+              {isAdmin ? (
+                <Link
+                  href="/admin"
+                  className="shrink-0 px-2.5 py-1.5 rounded-lg bg-orange-600 text-white text-[11px] font-semibold"
+                >
+                  {dict.nav.admin}
+                </Link>
+              ) : (
+                <Link
+                  href="/wallet"
+                  className="shrink-0 px-2 py-1.5 rounded-lg border border-zinc-200 bg-white text-zinc-900 font-mono-num text-[11px] font-semibold"
+                >
+                  {user.balanceUsdt} U
+                </Link>
+              )}
             </div>
           ) : (
             <Link
@@ -317,75 +338,132 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {/* Mobile Native-Grade Bottom Tab Bar */}
       {!hideMobileBottomNav && (
         <nav className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-zinc-200 pb-safe">
-          <div className="grid grid-cols-5 h-15 items-center px-1">
-            <Link
-              href="/"
-              className={`min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium ${
-                pathname === "/" ? "text-orange-600 font-semibold" : "text-zinc-400"
-              }`}
-            >
-              <Home className="w-[19px] h-[19px]" />
-              <span>{dict.nav.home}</span>
-            </Link>
+          {isAdmin ? (
+            <div className="grid grid-cols-4 h-15 items-center px-1">
+              <Link
+                href="/"
+                className={`min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium ${
+                  pathname === "/" ? "text-orange-600 font-semibold" : "text-zinc-400"
+                }`}
+              >
+                <Home className="w-[19px] h-[19px]" />
+                <span>{dict.nav.home}</span>
+              </Link>
 
-            <Link
-              href="/cart"
-              className={`min-h-[44px] relative flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium ${
-                pathname.startsWith("/cart")
-                  ? "text-orange-600 font-semibold"
-                  : "text-zinc-400"
-              }`}
-            >
-              <div className="relative">
-                <ShoppingBag className="w-[19px] h-[19px]" />
-                {cartCount > 0 && (
-                  <span className="absolute -top-1.5 -right-2.5 min-w-4 h-4 px-1 rounded-full bg-orange-600 text-white font-mono-num text-[9px] font-semibold flex items-center justify-center">
-                    {cartCount > 99 ? "99+" : cartCount}
-                  </span>
-                )}
-              </div>
-              <span>{dict.nav.cart}</span>
-            </Link>
+              <Link
+                href="/admin"
+                className={`min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium ${
+                  pathname.startsWith("/admin")
+                    ? "text-orange-600 font-semibold"
+                    : "text-zinc-400"
+                }`}
+              >
+                <ShieldCheck className="w-[19px] h-[19px]" />
+                <span>{dict.nav.admin}</span>
+              </Link>
 
-            <Link
-              href="/sell"
-              className="min-h-[44px] flex flex-col items-center justify-center"
-              aria-label={dict.nav.publishFull}
-            >
-              <span className="w-10 h-8 rounded-lg bg-orange-600 text-white flex items-center justify-center active:scale-95 transition-transform">
-                <Plus className="w-4 h-4 stroke-[2.5]" />
-              </span>
-              <span className="text-[10px] font-semibold text-orange-700 mt-0.5">
-                {dict.nav.publish}
-              </span>
-            </Link>
+              <Link
+                href="/messages"
+                className={`min-h-[44px] relative flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium ${
+                  pathname.startsWith("/messages")
+                    ? "text-orange-600 font-semibold"
+                    : "text-zinc-400"
+                }`}
+              >
+                <div className="relative">
+                  <MessageSquare className="w-[19px] h-[19px]" />
+                  {unreadChatCount > 0 && (
+                    <span className="absolute -top-1.5 -right-2.5 min-w-4 h-4 px-1 rounded-full bg-orange-600 text-white font-mono-num text-[9px] font-semibold flex items-center justify-center">
+                      {unreadChatCount > 99 ? "99+" : unreadChatCount}
+                    </span>
+                  )}
+                </div>
+                <span>{dict.nav.messages}</span>
+              </Link>
 
-            <Link
-              href="/orders"
-              className={`min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium ${
-                pathname.startsWith("/orders")
-                  ? "text-orange-600 font-semibold"
-                  : "text-zinc-400"
-              }`}
-            >
-              <ClipboardList className="w-[19px] h-[19px]" />
-              <span>{dict.nav.orders}</span>
-            </Link>
+              <Link
+                href="/profile"
+                className={`min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium ${
+                  pathname.startsWith("/profile")
+                    ? "text-orange-600 font-semibold"
+                    : "text-zinc-400"
+                }`}
+              >
+                <User className="w-[19px] h-[19px]" />
+                <span>{dict.nav.me}</span>
+              </Link>
+            </div>
+          ) : (
+            <div className="grid grid-cols-5 h-15 items-center px-1">
+              <Link
+                href="/"
+                className={`min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium ${
+                  pathname === "/" ? "text-orange-600 font-semibold" : "text-zinc-400"
+                }`}
+              >
+                <Home className="w-[19px] h-[19px]" />
+                <span>{dict.nav.home}</span>
+              </Link>
 
-            <Link
-              href={user ? "/profile" : "/auth/login"}
-              className={`min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium ${
-                pathname.startsWith("/profile") ||
-                pathname.startsWith("/wallet") ||
-                pathname.startsWith("/seller")
-                  ? "text-orange-600 font-semibold"
-                  : "text-zinc-400"
-              }`}
-            >
-              <User className="w-[19px] h-[19px]" />
-              <span>{user ? dict.nav.me : dict.nav.login}</span>
-            </Link>
-          </div>
+              <Link
+                href="/cart"
+                className={`min-h-[44px] relative flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium ${
+                  pathname.startsWith("/cart")
+                    ? "text-orange-600 font-semibold"
+                    : "text-zinc-400"
+                }`}
+              >
+                <div className="relative">
+                  <ShoppingBag className="w-[19px] h-[19px]" />
+                  {cartCount > 0 && (
+                    <span className="absolute -top-1.5 -right-2.5 min-w-4 h-4 px-1 rounded-full bg-orange-600 text-white font-mono-num text-[9px] font-semibold flex items-center justify-center">
+                      {cartCount > 99 ? "99+" : cartCount}
+                    </span>
+                  )}
+                </div>
+                <span>{dict.nav.cart}</span>
+              </Link>
+
+              <Link
+                href="/sell"
+                className="min-h-[44px] flex flex-col items-center justify-center"
+                aria-label={dict.nav.publishFull}
+              >
+                <span className="w-10 h-8 rounded-lg bg-orange-600 text-white flex items-center justify-center active:scale-95 transition-transform">
+                  <Plus className="w-4 h-4 stroke-[2.5]" />
+                </span>
+                <span className="text-[10px] font-semibold text-orange-700 mt-0.5">
+                  {dict.nav.publish}
+                </span>
+              </Link>
+
+              <Link
+                href="/orders"
+                className={`min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium ${
+                  pathname.startsWith("/orders")
+                    ? "text-orange-600 font-semibold"
+                    : "text-zinc-400"
+                }`}
+              >
+                <ClipboardList className="w-[19px] h-[19px]" />
+                <span>{dict.nav.orders}</span>
+              </Link>
+
+              <Link
+                href={user ? "/profile" : "/auth/login"}
+                className={`min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium ${
+                  pathname.startsWith("/profile") ||
+                  pathname.startsWith("/wallet") ||
+                  pathname.startsWith("/seller")
+                    ? "text-orange-600 font-semibold"
+                    : "text-zinc-400"
+                }`}
+              >
+                <User className="w-[19px] h-[19px]" />
+                <span>{user ? dict.nav.me : dict.nav.login}</span>
+              </Link>
+            </div>
+          )}
         </nav>
       )}
     </div>

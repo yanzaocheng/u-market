@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { ImagePlus, X, Upload } from "lucide-react";
 import { useAuth } from "@/components/providers/AuthProvider";
 import { useI18n } from "@/components/providers/I18nProvider";
+import { AdminTradeBlockedCard } from "@/components/ui/AdminTradeBlockedCard";
 
 interface Category {
   id: string;
@@ -171,6 +172,10 @@ export default function SellProductPage() {
         </div>
       </div>
     );
+  }
+
+  if (!authLoading && user?.role === "ADMIN") {
+    return <AdminTradeBlockedCard />;
   }
 
   return (

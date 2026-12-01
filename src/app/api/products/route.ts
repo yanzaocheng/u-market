@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
-import { getCurrentUser, requireAuth } from "@/lib/auth";
+import { getCurrentUser, requireMarketplaceUser } from "@/lib/auth";
 import { AppError, handleApiError } from "@/lib/errors";
 import { parseUsdtToMicro } from "@/lib/usdt";
 import { serializeProduct } from "@/lib/serialize";
@@ -97,7 +97,7 @@ const createProductSchema = z.object({
 
 export async function POST(req: Request) {
   try {
-    const user = await requireAuth();
+    const user = await requireMarketplaceUser();
     const body = await req.json();
     const data = createProductSchema.parse(body);
 

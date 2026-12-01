@@ -30,6 +30,11 @@ export const en: Dictionary = {
     closeNotification: "Dismiss notification",
     sellerFallback: "Seller",
     units: "items",
+    adminTradeBlockedTitle: "Admin accounts are governance-only",
+    adminTradeBlockedDesc:
+      "To keep escrow and dispute arbitration impartial, platform admins cannot publish listings, use the cart, or place orders. Switch to a regular user account to trade.",
+    adminGoConsole: "Open Master Console",
+    adminManageInConsole: "Manage in Admin Console",
   },
   nav: {
     searchPlaceholder: "Search electronics, cold wallets, license keys, UI kits...",
